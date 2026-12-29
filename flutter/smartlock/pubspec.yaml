@@ -49,6 +49,10 @@ dependencies:
     path: ../smartlock_idl_plugin
   ini: ^2.1.0
 
+# asn1lib versions after 1.5.8 do not compile with the Dart version in Flutter 3.10
+dependency_overrides:
+  asn1lib: ">=1.4.0 <1.5.9"
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

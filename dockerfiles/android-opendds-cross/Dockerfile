@@ -1,8 +1,8 @@
-FROM debian:bullseye
+FROM debian:trixie
 
 ARG BUILD_DIR=/home/droid
 ARG OPENDDS_BRANCH=master
-ARG OPENDDS_GIT_REPO=https://github.com/objectcomputing/OpenDDS.git
+ARG OPENDDS_GIT_REPO=https://github.com/OpenDDS/OpenDDS.git
 ARG OPENDDS_MAKE_JOBS=4
 
 # these can be overridden with --build-args
@@ -28,12 +28,12 @@ RUN apt-get update && apt-get install -y \
   git \
   zip \
   unzip \
-  python \
+  python3 \
   g++ \
   gdb \
   gdbserver \
   make \
-  openjdk-11-jdk-headless \
+  openjdk-21-jdk-headless \
   perl-base \
   perl-modules \
   wget \
@@ -66,11 +66,11 @@ RUN yes | /home/droid/cmdline-tools/bin/sdkmanager --sdk_root=${ANDROID_SDK} "pl
 
 
 # Build OpenSSL
-RUN wget -O openssl-1.1.1m.tar.gz \
-        https://www.openssl.org/source/openssl-1.1.1m.tar.gz && \
-    tar xvzf openssl-1.1.1m.tar.gz
+RUN wget -O openssl-1.1.1w.tar.gz \
+        https://github.com/openssl/openssl/releases/download/OpenSSL_1_1_1w/openssl-1.1.1w.tar.gz && \
+    tar xvzf openssl-1.1.1w.tar.gz
 
-RUN cd openssl-1.1.1m && \
+RUN cd openssl-1.1.1w && \
   ./Configure ${ANDROID_ARCH} -D__ANDROID_API__=${ANDROID_MIN_API} no-shared -Wno-macro-redefined --prefix=/home/droid/droid-openssl && \
   make -j4 && make install
 
@@ -82,11 +82,11 @@ RUN wget -O cmake-3.23.1-Linux-x86_64.tar.gz \
 ENV PATH="/home/droid/cmake-3.23.1-linux-x86_64/bin:${PATH}"
 
 # Build Xerces
-RUN wget -O xerces-c-3.2.4.tar.gz \
-        https://dlcdn.apache.org//xerces/c/3/sources/xerces-c-3.2.4.tar.gz && \
-        tar xvzf xerces-c-3.2.4.tar.gz
+RUN wget -O xerces-c-3.2.5.tar.gz \
+        https://archive.apache.org/dist/xerces/c/3/sources/xerces-c-3.2.5.tar.gz && \
+        tar xvzf xerces-c-3.2.5.tar.gz
 
-RUN cd xerces-c-3.2.4 && \
+RUN cd xerces-c-3.2.5 && \
   mkdir build && cd build && \
   cmake -DCMAKE_TOOLCHAIN_FILE=/$ANDROID_NDK/build/cmake/android.toolchain.cmake \
         -DANDROID_ABI=${ANDROID_ABI} -DANDROID_PLATFORM=${ANDROID_API} \

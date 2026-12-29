@@ -4,11 +4,11 @@
 #
 #
 
-FROM debian:bullseye
+FROM debian:trixie
 
 ARG BUILD_DIR=/home/pi
 ARG OPENDDS_BRANCH=master
-ARG OPENDDS_GIT_REPO=https://github.com/objectcomputing/OpenDDS.git
+ARG OPENDDS_GIT_REPO=https://github.com/OpenDDS/OpenDDS.git
 ARG OPENDDS_MAKE_JOBS=4
 ARG OPENDDS_PREFIX=${BUILD_DIR}/pi-opendds
 ARG BUILD_SOURCE
