@@ -1,7 +1,7 @@
 #!/bin/bash -e
 BUILD_DIR=`pwd`
 OPENDDS_BRANCH=master
-OPENDDS_GIT_REPO=https://github.com/objectcomputing/OpenDDS
+OPENDDS_GIT_REPO=https://github.com/OpenDDS/OpenDDS
 OPENDDS_MAKE_JOBS=4
 OPENDDS_PREFIX=${BUILD_DIR}/pi-opendds
 
@@ -14,12 +14,12 @@ CROSS_PI_GCC=${BUILD_DIR}/gcc-arm-10.2-2020.11-x86_64-arm-none-linux-gnueabihf
 
 PATH+=:${CROSS_PI_GCC}/bin
 
-wget -nc https://www.openssl.org/source/openssl-1.1.1m.tar.gz
-tar xzf openssl-1.1.1m.tar.gz
+wget -nc https://github.com/openssl/openssl/releases/download/OpenSSL_1_1_1w/openssl-1.1.1w.tar.gz
+tar xzf openssl-1.1.1w.tar.gz
 
 export BUILD_ROOT=$BUILD_DIR
 
-(cd openssl-1.1.1m && \
+(cd openssl-1.1.1w && \
 	  ./Configure --cross-compile-prefix=arm-none-linux-gnueabihf- linux-armv4 && \
 	  make && make install DESTDIR=${BUILD_ROOT}/pi-openssl)
 
@@ -36,10 +36,10 @@ printf "\
 	set(THREADS_PTHREAD_ARG 2)\n \
 	" > ${BUILD_ROOT}/PiToolchain.cmake
 
-wget -nc https://dlcdn.apache.org//xerces/c/3/sources/xerces-c-3.2.4.tar.gz
-tar xzf xerces-c-3.2.4.tar.gz
+wget -nc https://archive.apache.org/dist/xerces/c/3/sources/xerces-c-3.2.5.tar.gz
+tar xzf xerces-c-3.2.5.tar.gz
 
-(cd xerces-c-3.2.4 && \
+(cd xerces-c-3.2.5 && \
   mkdir -p build-pi && cd build-pi && \
   cmake -DCMAKE_TOOLCHAIN_FILE=${BUILD_ROOT}/PiToolchain.cmake -DCMAKE_INSTALL_PREFIX=${BUILD_ROOT}/pi-xerces .. && \
   make && make install)
