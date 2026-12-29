@@ -47,11 +47,11 @@ jobs:
 
   build_pi:
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     steps:
     - name: checkout opendds-smart-lock
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         path: opendds-smart-lock
     - name: build pi
@@ -62,15 +62,15 @@ jobs:
 
   build_android_arm64:
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     steps:
     - name: install flutter
       shell: bash
       run: |
-        git clone https://github.com/flutter/flutter.git
+        git clone --depth 1 -b 3.10.6 https://github.com/flutter/flutter.git
     - name: checkout opendds-smart-lock
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         path: opendds-smart-lock
     - name: build android arm64
@@ -82,15 +82,15 @@ jobs:
 
   build_android_arm:
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     steps:
     - name: install flutter
       shell: bash
       run: |
-        git clone https://github.com/flutter/flutter.git
+        git clone --depth 1 -b 3.10.6 https://github.com/flutter/flutter.git
     - name: checkout opendds-smart-lock
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         path: opendds-smart-lock
     - name: build android arm
@@ -102,15 +102,15 @@ jobs:
 
   build_android_x86:
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     steps:
     - name: install flutter
       shell: bash
       run: |
-        git clone https://github.com/flutter/flutter.git
+        git clone --depth 1 -b 3.10.6 https://github.com/flutter/flutter.git
     - name: checkout opendds-smart-lock
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         path: opendds-smart-lock
     - name: build android x86
@@ -122,11 +122,11 @@ jobs:
 
   build_certs_downloader:
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     steps:
     - name: checkout opendds-smart-lock
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         path: opendds-smart-lock
     - name: compile rust certs downloader
